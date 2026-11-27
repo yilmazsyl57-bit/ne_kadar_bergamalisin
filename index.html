@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ne Kadar Bergamalısın?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: şakacı, Ege ağzıyla takılan, sıcak
+   IDEA: Akropol'den kalma bir parşömen; test bir antik yazıt gibi
+   PICTURE: gün batımında Akropol tepesi, Trajan tapınağı sütunları, Bakırçay
+   COLOUR and TYPE: terakota zemin, parşömen kart, Ege mavisi vurgu; Cinzel + Nunito
+   LAYOUT: tek sütun; üstte sahne, altında soru kartı, en sonda sonuç */
+:root{color-scheme:light dark;
+--bg:light-dark(#c4532f,#3a1a12);--sky1:light-dark(#f6b25a,#2a1d3a);--sky2:light-dark(#e9773f,#5a2a24);
+--card:light-dark(#f7ecd4,#2b211b);--ink:light-dark(#2b1a12,#f3e6cc);--muted:light-dark(#7a5a44,#bfa88a);
+--blue:light-dark(#1f6f9a,#6cc0e8);--ok:light-dark(#3f7d3a,#8fd18a);--bad:light-dark(#b23a2a,#ff8a74);--line:light-dark(#e2cfa8,#4a3a2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.wrap{max-width:620px;margin:0 auto;padding:0 16px 40px}
+.scene{position:relative;height:clamp(190px,42vw,260px);margin:0 -16px}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+h1{font:900 clamp(30px,8vw,46px)/1.05 Cinzel,serif;color:#fff6e4;text-align:center;margin:-8px 0 6px;text-wrap:balance;text-shadow:0 2px 0 rgba(0,0,0,.18)}
+.sub{color:#ffe6c8;text-align:center;margin:0 0 20px}
+.card{background:var(--card);border-radius:18px;padding:22px 20px;box-shadow:0 10px 0 rgba(0,0,0,.15)}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--blue);transition:width .35s}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;font-weight:700;margin-bottom:6px}
+.q{font:800 21px/1.3 Nunito,sans-serif;margin:4px 0 16px;text-wrap:balance}
+.opts{display:grid;gap:10px}
+button{font:inherit;cursor:pointer;border-radius:14px;min-height:48px}
+.opt{text-align:left;padding:12px 16px;background:transparent;color:var(--ink);border:2px solid var(--line);font-weight:700}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt:focus-visible,.go:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,transparent)}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.opt:disabled{cursor:default}
+.note{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--blue) 12%,transparent);font-size:16px}
+.note b{color:var(--blue)}
+.go{display:block;width:100%;margin-top:16px;border:0;background:var(--blue);color:#fff;font-weight:800;font-size:18px;padding:12px}
+.ghost{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+.res{text-align:center}
+.score{font:900 clamp(56px,18vw,88px)/1 Cinzel,serif;color:var(--blue);margin:6px 0}
+.title{font:900 26px/1.15 Cinzel,serif;margin:6px 0 10px;text-wrap:balance}
+.res p{margin:0 auto 6px;max-width:44ch}
+.hide{display:none}
+.foot{color:#ffe6c8;text-align:center;font-size:13px;margin-top:18px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient>
+        <g id="col"><rect x="-4" y="0" width="8" height="34" fill="#fbeed6"/><rect x="-4" y="0" width="3" height="34" fill="#fff"/><rect x="-6" y="-3" width="12" height="4" fill="#efdcb8"/></g>
+      </defs>
+      <rect width="400" height="240" fill="url(#sky)"/>
+      <circle cx="300" cy="70" r="30" fill="#ffd37a" opacity=".9"/>
+      <path d="M0 175 Q70 140 130 160 T260 150 T400 165 V240 H0Z" fill="#9c3c22" opacity=".55"/>
+      <path d="M40 240 L120 110 Q200 70 280 112 L370 240Z" fill="#7a2e1a"/>
+      <path d="M120 110 Q200 70 280 112 L262 122 Q200 92 140 120Z" fill="#a8452a"/>
+      <path d="M150 150 Q200 120 250 150 L245 168 Q200 140 155 168Z" fill="#5e2314"/>
+      <g transform="translate(0,58)"><rect x="152" y="12" width="96" height="6" fill="#efdcb8"/>
+        <path d="M148 12 L200 -4 L252 12Z" fill="#fbeed6"/>
+        <use href="#col" x="160" y="18"/><use href="#col" x="176" y="18"/><use href="#col" x="192" y="18"/><use href="#col" x="208" y="18"/><use href="#col" x="224" y="18"/><use href="#col" x="240" y="18"/>
+        <rect x="150" y="52" width="100" height="5" fill="#efdcb8"/></g>
+      <path d="M0 222 Q100 210 200 222 T400 218 V240 H0Z" fill="var(--blue)" opacity=".85"/>
+    </svg>
+  </div>
+  <h1>Ne Kadar Bergamalısın?</h1>
+  <p class="sub">10 soru. Bakalım Akropol'ün dibinde mi büyüdün, yoksa otobüsle mi geldin sadıç.</p>
+
+  <div class="card" id="quiz">
+    <div class="meta"><span id="num"></span><span id="pts"></span></div>
+    <div class="bar"><i id="prog"></i></div>
+    <div class="q" id="q"></div>
+    <div class="opts" id="opts"></div>
+    <div class="note hide" id="note"></div>
+    <button class="go hide" id="next">Devam et</button>
+  </div>
+
+  <div class="card res hide" id="result">
+    <div class="meta" style="justify-content:center">Bergamalılık oranın</div>
+    <div class="score" id="score"></div>
+    <div class="title" id="rtitle"></div>
+    <p id="rtext"></p>
+    <button class="go" id="copy">Sonucu kopyala</button>
+    <button class="go ghost" id="again">Bir daha çöz</button>
+  </div>
+  <p class="foot">Bergama'nın şanına yakışır şekilde Claude yaptı.</p>
+</div>
+
+<script>
+{
+const Q=[
+ {q:"Hayvan derisinden yapılan yazı malzemesi parşömen nerede icat edilmiş?",o:["Efes","Bergama","Truva","Milet"],a:1,n:"Mısır papirüs vermeyi kesince Bergamalılar deriden yazı malzemesi yaptı. Adı da buradan geliyor: <b>pergamena</b>."},
+ {q:"Bergama'daki Zeus Sunağı bugün nerede sergileniyor?",o:["Londra","Paris","Berlin","İstanbul"],a:2,n:"Almanlar 1800'lerin sonunda sunağı söküp Berlin'e götürdü. Hâlâ orada, <b>Bergama Müzesi</b>'nde duruyor."},
+ {q:"Antik çağda hastaların su, uyku ve müzikle tedavi edildiği yer hangisi?",o:["Asklepion","Kızıl Avlu","Gymnasion","Agora"],a:0,n:"<b>Asklepion</b> antik dünyanın en ünlü sağlık merkezlerinden biriydi. Kutsal yolu hâlâ yürüyebilirsin."},
+ {q:"Tıp tarihinin en ünlü isimlerinden hangisi Bergamalıdır?",o:["Hipokrat","İbn-i Sina","Galenos","Lokman Hekim"],a:2,n:"<b>Galenos</b> Bergama'da doğdu, Asklepion'da yetişti ve sonra Roma imparatorlarının hekimi oldu."},
+ {q:"Şehrin ortasındaki dev kırmızı tuğla yapıya ne denir?",o:["Kızıl Kule","Kızıl Avlu","Kırmızı Han","Tuğla Cami"],a:1,n:"<b>Kızıl Avlu</b> aslında Mısır tanrılarına adanmış bir Roma tapınağı. Altından Selinos çayı akıyor."},
+ {q:"Bergama'dan geçen çayın bugünkü adı ne?",o:["Gediz","Küçük Menderes","Bakırçay","Sarıçay"],a:2,n:"<b>Bakırçay</b>. Ovası da aynı adı taşıyor."},
+ {q:"Kozak Yaylası en çok neyiyle meşhur?",o:["Çam fıstığı","Kiraz","Lavanta","Kestane"],a:0,n:"Kozak'ın <b>çam fıstığı</b> ünlüdür. Fıstık çamları yaylayı baştan sona kaplar."},
+ {q:"Bergama hangi yıl UNESCO Dünya Mirası Listesi'ne girdi?",o:["2004","2010","2014","2019"],a:2,n:"<b>2014</b>'te listeye girdi. Kayıttaki adı \"Bergama Çok Katmanlı Kültürel Peyzaj Alanı\"."},
+ {q:"Akropol'deki antik tiyatro neyiyle ünlü?",o:["En büyük tiyatro olmasıyla","Dünyanın en dik tiyatrolarından olmasıyla","Su altında kalmasıyla","Çatılı olmasıyla"],a:1,n:"Tepenin yamacına oyulmuş. <b>Dünyanın en dik antik tiyatrolarından</b> biri. Üst sıralara çıkınca baş döner."},
+ {q:"\"Sadıç\" kime denir?",o:["Kayınpedere","Yakın arkadaşa, kankaya","Bakkala","Komşunun kedisine"],a:1,n:"Sağdıç düğünde damadın yanındaki kişidir. Ege'de ise <b>sadıç</b> herkesin kankasıdır. Bu soruyu bilemediysen hiç kusura bakma ama sadıç 😄"}
+];
+const R=[
+ [0,30,"Turist Sadıç","Sen Bergama'yı otobüs camından görmüşsün. Bir gel, Akropol'e teleferikle çıkalım, Kozak'ta fıstık yiyelim. Seni de adam ederiz."],
+ [40,60,"İzmirli Komşu","Fena değil ama daha var. Bergama'yı hafta sonu kahvaltısına gelip gittiğin bir yer gibi biliyorsun. Bir Kermes'e gel, gerisi kendiliğinden oturur."],
+ [70,80,"Bergamalı Sayılırsın","Ula baya biliyon! Kızıl Avlu'yu da gördün, Asklepion'da da gezdin. Nüfus kâğıdında yazmasa da gönülden Bergamalısın."],
+ [90,100,"Akropol'de Doğmuşsun","Gız/ula sen Galenos'un torunusun! Parşömeni sen icat etsen şaşırmazdık. Zeus Sunağı'nı Berlin'den geri almaya seni yollayalım."]
+];
+const $=id=>document.getElementById(id);
+let i=0,s=0;
+function show(){
+  const x=Q[i];
+  $('num').textContent=`Soru ${i+1}/${Q.length}`;
+  $('pts').textContent=`${s} doğru`;
+  $('prog').style.width=(i/Q.length*100)+'%';
+  $('q').textContent=x.q;
+  $('opts').innerHTML=x.o.map((t,k)=>`<button class="opt" data-k="${k}">${t}</button>`).join('');
+  $('note').classList.add('hide');$('next').classList.add('hide');
+}
+$('opts').addEventListener('click',e=>{
+  const b=e.target.closest('.opt');if(!b||b.disabled)return;
+  const x=Q[i],k=+b.dataset.k,all=[...$('opts').children];
+  all.forEach(o=>o.disabled=true);
+  all[x.a].classList.add('ok');
+  if(k===x.a)s++;else b.classList.add('bad');
+  $('pts').textContent=`${s} doğru`;
+  $('note').innerHTML=(k===x.a?'Helal sadıç! ':'Yok be sadıç. ')+x.n;
+  $('note').classList.remove('hide');
+  $('next').textContent=i===Q.length-1?'Sonucu gör':'Devam et';
+  $('next').classList.remove('hide');$('next').focus();
+});
+$('next').addEventListener('click',()=>{i++;i<Q.length?show():finish()});
+function finish(){
+  const p=s*10,r=R.find(r=>p>=r[0]&&p<=r[1])||R[0];
+  $('quiz').classList.add('hide');$('result').classList.remove('hide');
+  $('score').textContent='%'+p;$('rtitle').textContent=r[2];$('rtext').textContent=r[3];
+  $('copy').onclick=async()=>{
+    try{await navigator.clipboard.writeText(`"Ne Kadar Bergamalısın?" testinden %${p} aldım: ${r[2]} 🏛️ Sen kaç alırsın sadıç?`);$('copy').textContent='Kopyalandı!'}
+    catch(_){$('copy').textContent='Kopyalanamadı, ekran görüntüsü al'}
+  };
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('again').addEventListener('click',()=>{i=0;s=0;$('copy').textContent='Sonucu kopyala';$('result').classList.add('hide');$('quiz').classList.remove('hide');show()});
+show();
+}
+</script>
+</body>
